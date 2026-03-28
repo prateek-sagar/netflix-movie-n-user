@@ -1,0 +1,153 @@
+[0m20:52:41.983090 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC7D3B6F90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC7D3B6710>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC7D3B4290>]}
+
+
+============================== 20:52:43.383154 | 1375f139-da70-4f7f-9175-49bc77adbbfa ==============================
+[0m20:52:43.383154 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:52:43.391780 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\prate\\.dbt', 'invocation_command': 'dbt init', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m20:52:46.096922 [info ] [MainThread]: Creating dbt configuration folder at C:\Users\prate\.dbt
+[0m20:53:25.966326 [debug] [MainThread]: Starter project path: D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\include\starter_project
+[0m20:53:26.390842 [info ] [MainThread]: 
+Your new dbt project "movie_n_user" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m20:53:26.395371 [info ] [MainThread]: Setting up your profile.
+[0m21:05:37.005392 [error] [MainThread]: Encountered an error:
+
+[0m21:05:37.017314 [error] [MainThread]: Traceback (most recent call last):
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\cli\requires.py", line 182, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\cli\requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\cli\main.py", line 483, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\task\init.py", line 346, in run
+    self.setup_profile(profile_name)
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\task\init.py", line 262, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\task\init.py", line 179, in create_profile_from_target
+    self.create_profile_from_profile_template(profile_template, profile_name)
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\task\init.py", line 163, in create_profile_from_profile_template
+    target = self.generate_target_from_input(prompts, initial_target)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\task\init.py", line 129, in generate_target_from_input
+    target[key] = click.prompt(
+                  ^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\click\termui.py", line 171, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\click\termui.py", line 154, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m21:05:37.020365 [debug] [MainThread]: Command `dbt init` failed at 21:05:37.020365 after 775.54 seconds
+[0m21:05:37.022377 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC7D40B150>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC7D457750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DC75503050>]}
+[0m21:05:37.022377 [debug] [MainThread]: Flushing usage events
+[0m21:05:46.506549 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024D38BA76D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024D38BA5710>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024D38BA6090>]}
+
+
+============================== 21:05:46.522566 | 31368b3d-8b9a-493f-8f27-eed4e203328f ==============================
+[0m21:05:46.522566 [info ] [MainThread]: Running with dbt=1.11.7
+[0m21:05:46.529931 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\prate\\.dbt', 'invocation_command': 'dbt init', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m21:06:03.670304 [info ] [MainThread]: A project called movie_n_user already exists here.
+[0m21:06:03.674996 [debug] [MainThread]: Command `dbt init` succeeded at 21:06:03.674996 after 17.52 seconds
+[0m21:06:03.680635 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024D3107D350>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024D38B4B150>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024D30DB3050>]}
+[0m21:06:03.684536 [debug] [MainThread]: Flushing usage events
+[0m21:06:04.794911 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m21:06:32.097377 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026D39E3FA50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026D3D4DD3D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026D3E775710>]}
+
+
+============================== 21:06:32.106869 | 4b353d26-ce9b-4d67-9e14-34fc44a38b86 ==============================
+[0m21:06:32.106869 [info ] [MainThread]: Running with dbt=1.11.7
+[0m21:06:32.106869 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\prate\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt init', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m21:06:36.239159 [debug] [MainThread]: Starter project path: D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\include\starter_project
+[0m21:06:36.273897 [info ] [MainThread]: 
+Your new dbt project "movie_n_usre" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m21:06:36.273897 [info ] [MainThread]: Setting up your profile.
+[0m21:06:39.416124 [error] [MainThread]: Encountered an error:
+
+[0m21:06:39.422683 [error] [MainThread]: Traceback (most recent call last):
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\cli\requires.py", line 182, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\cli\requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\cli\main.py", line 483, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\task\init.py", line 346, in run
+    self.setup_profile(profile_name)
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\task\init.py", line 261, in setup_profile
+    adapter = self.ask_for_adapter_choice()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\task\init.py", line 242, in ask_for_adapter_choice
+    numeric_choice = click.prompt(prompt_msg, type=click.INT)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\click\termui.py", line 171, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\click\termui.py", line 154, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m21:06:39.427450 [debug] [MainThread]: Command `dbt init` failed at 21:06:39.427450 after 7.46 seconds
+[0m21:06:39.427450 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026D3E709490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026D3E70B6D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026D368D30D0>]}
+[0m21:06:39.427450 [debug] [MainThread]: Flushing usage events
+[0m21:06:54.220345 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021B8726F550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021B8AB69D10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021B8ABD5710>]}
+
+
+============================== 21:06:54.230836 | 3a323459-10ad-45bb-ada7-b81b5faf6e4b ==============================
+[0m21:06:54.230836 [info ] [MainThread]: Running with dbt=1.11.7
+[0m21:06:54.230836 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\prate\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt init', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m21:06:59.290712 [debug] [MainThread]: Starter project path: D:\Prateek\dataEngineering\data-zoomcamp\netflix-movie-n-user\.venv\Lib\site-packages\dbt\include\starter_project
+[0m21:06:59.340340 [info ] [MainThread]: 
+Your new dbt project "movie_n_user" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m21:06:59.340340 [info ] [MainThread]: Setting up your profile.
+[0m21:09:26.891932 [info ] [MainThread]: Profile movie_n_user written to C:\Users\prate\.dbt\profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m21:09:26.897985 [debug] [MainThread]: Command `dbt init` succeeded at 21:09:26.895968 after 152.80 seconds
+[0m21:09:26.899996 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021B83FCD350>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021B83D03050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021B83D03010>]}
+[0m21:09:26.902538 [debug] [MainThread]: Flushing usage events
+[0m21:09:28.139449 [debug] [MainThread]: An error was encountered while trying to flush usage events

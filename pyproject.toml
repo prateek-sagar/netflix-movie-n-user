@@ -1,0 +1,10 @@
+[project]
+name = "netflix-movie-n-user"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dbt-bigquery>=1.11.1",
+    "dbt-core>=1.11.7",
+]
