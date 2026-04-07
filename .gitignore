@@ -3,6 +3,11 @@ keys
 .venv
 logs/
 *.tfstate
+terraform.tfstate
 *.tfstate.*
 .terraform/
+.ruff_cache/
 .terraform.lock.hcl
+data/
+
+.bruin.yml

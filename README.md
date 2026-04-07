@@ -1,16 +1,32 @@
 # Netflix Movie N User
 
-A dbt (data build tool) project for analyzing Netflix movie and user data using BigQuery.
+Data pipeline for analyzing Netflix Prize movie and user data using Google Cloud Platform.
 
 ## Overview
 
-This project transforms raw Netflix viewing and movie data into analytical datasets using dbt and BigQuery.
+This project ingests Netflix Prize data, loads it to Google Cloud Storage and BigQuery, and transforms it into analytical datasets using dbt.
+
+## Data Source
+
+The [Netflix Prize dataset](https://www.netflixprize.com/) contains:
+- 100 million+ movie ratings
+- 17,770 movies
+- 480,189 users
+
+## Architecture
+
+```
+Netflix Prize Data → GCS (main.py) → BigQuery (load.py) → dbt Transformations
+```
 
 ## Tech Stack
 
-- **dbt**: Data transformation
+- **Python 3.11+**: Data loading and orchestration
+- **PySpark**: ETL processing
+- **Terraform**: Infrastructure as code (GCS buckets)
+- **GCS**: Data lake storage
 - **BigQuery**: Data warehouse
-- **Python 3.11+**: Runtime
+- **dbt**: Data transformations
 
 ## Setup
 
@@ -23,29 +39,35 @@ source .venv/bin/activate  # Linux/Mac
 
 2. Install dependencies:
 ```bash
-pip install -r requirements.txt
-# or
 uv sync
 ```
 
-3. Configure BigQuery credentials in `~/.dbt/profiles.yml`
+3. Download Netflix Prize data from Kaggle:
+   - combined_data_1.txt to combined_data_4.txt
+   - movie_titles.csv
+   - qualifying.txt
+   - probe.txt
+   - Place in: `data/netflix-prize/`
 
-## Project Structure
+4. Configure GCP credentials:
+   - Place service account JSON key in `keys/`
+   - Set `GOOGLE_APPLICATION_CREDENTIALS` env var
 
-```
-movie_n_user/
-├── analyses/          # SQL analyses
-├── macros/            # Custom Jinja macros
-├── models/            # dbt models
-│   └── example/       # Example models
-├── seeds/             # CSV seed data
-├── snapshots/         # dbt snapshots
-└── tests/             # Schema tests
-```
+## Workflow
 
-## Commands
-
+### 1. Upload to GCS
 ```bash
+python main.py
+```
+
+### 2. Load to BigQuery
+```bash
+python load.py
+```
+
+### 3. dbt Transformations
+```bash
+cd movie_n_user
 dbt deps          # Install dependencies
 dbt seed          # Load seed files
 dbt run           # Run models
@@ -53,6 +75,42 @@ dbt test          # Run tests
 dbt docs generate # Generate documentation
 dbt build         # Full build
 ```
+
+## Infrastructure (Terraform)
+
+Create GCS buckets for data storage:
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+Buckets created:
+- `netflix-{env}-raw`: Raw Netflix Prize data
+- `netflix-{env}-staging`: Intermediate data
+- `netflix-{env}-warehouse`: Transformed data
+- `netflix-{env}-logs`: Pipeline logs
+
+## Project Structure
+
+```
+netflix-movie-n-user/
+├── main.py              # GCS upload script
+├── load.py              # BigQuery load script (PySpark)
+├── main.tf              # Terraform infrastructure
+├── data/                # Netflix Prize data
+├── keys/                # GCP credentials
+└── movie_n_user/        # dbt project
+    ├── models/          # dbt models
+    ├── macros/          # Custom Jinja macros
+    ├── seeds/           # CSV seed data
+    └── tests/           # Schema tests
+```
+
+## BigQuery Schema
+
+- **netflix_raw.movies**: movie_id, year, title
+- **netflix_raw.ratings**: movie_id, customer_id, rating, date
 
 ## License
 
